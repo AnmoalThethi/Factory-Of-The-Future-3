@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Future of Manufacturing - Interactive Study Guide</title>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #64748b;
+            --accent: #f59e0b;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --success: #10b981;
+            --error: #ef4444;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding-bottom: 50px;
+        }
+
+        /* Header & Footer Styles */
+        header, footer {
+            background: #1e293b;
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+        }
+
+        header h1 { margin-bottom: 0.5rem; font-size: 2rem; }
+        header p { color: #94a3b8; font-size: 1rem; }
+        footer a { color: var(--primary); text-decoration: none; }
+        
+        .intro-text {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+            text-align: center;
+            font-style: italic;
+            color: #475569;
+        }
+
+        /* Navigation Breadcrumbs */
+        .nav-container {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            padding: 0.75rem;
+        }
+
+        .breadcrumbs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            list-style: none;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .breadcrumbs a {
+            text-decoration: none;
+            color: var(--secondary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .breadcrumbs a:hover { color: var(--primary); }
+        .breadcrumbs i { margin-right: 5px; }
+
+        /* Content Sections */
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        section {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            border-bottom: 3px solid var(--primary);
+            display: inline-block;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            color: #0f172a;
+        }
+
+        /* Accordion Style for Short Answer */
+        .accordion-item {
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+
+        .accordion-header {
+            background: #f1f5f9;
+            padding: 1rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .accordion-header:hover { background: #e2e8f0; }
+        .accordion-content {
+            padding: 1rem;
+            display: none;
+            background: white;
+            border-top: 1px solid #e2e8f0;
+            color: #475569;
+        }
+
+        /* Flashcard Carousel */
+        .carousel-container {
+            position: relative;
+            max-width: 600px;
+            margin: 2rem auto;
+            perspective: 1000px;
+        }
+
+        .flashcard {
+            width: 100%;
+            height: 400px;
+            cursor: pointer;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            position: relative;
+        }
+
+        .flashcard.flipped { transform: rotateY(180deg); }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2.5rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            border: 3px solid var(--primary);
+        }
+
+        .card-front { background: white; color: var(--text); }
+        .card-back { background: var(--primary); color: white; transform: rotateY(180deg); overflow: hidden; }
+
+        .card-front h3 {
+            font-size: 2.2rem;
+            margin-top: 1rem;
+            font-weight: 800;
+        }
+
+        .card-back p {
+            font-size: 1.4rem;
+            line-height: 1.4;
+            font-weight: 500;
+            z-index: 2;
+        }
+
+        .card-icon-front {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-icon-back {
+            position: absolute;
+            font-size: 12rem;
+            opacity: 0.15;
+            color: white;
+            z-index: 1;
+        }
+
+        /* Shared Carousel Controls */
+        .carousel-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1.5rem;
+        }
+
+        .btn-nav {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        .carousel-dots {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            background: #cbd5e1;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .dot.active { background: var(--primary); transform: scale(1.2); }
+
+        /* Quiz Carousel Styles */
+        #mcq-carousel-container {
+            overflow: hidden;
+            position: relative;
+        }
+
+        .mcq-slide {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .mcq-slide.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .quiz-item { 
+            margin-bottom: 1.5rem; 
+            padding: 1.5rem; 
+            border: 1px solid #e2e8f0; 
+            border-radius: 12px;
+            background: #f8fafc;
+        }
+        
+        .quiz-item h4 { margin-bottom: 1rem; color: #0f172a; }
+
+        .options { display: grid; gap: 0.5rem; margin-top: 1rem; }
+        .option-btn {
+            padding: 0.75rem 1rem;
+            text-align: left;
+            border: 1px solid #e2e8f0;
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.95rem;
+        }
+        .option-btn:hover { background: #f1f5f9; border-color: var(--secondary); }
+        
+        .feedback {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 6px;
+            display: none;
+            font-size: 0.9rem;
+        }
+        .feedback.correct { background: #d1fae5; color: #065f46; border: 1px solid #10b981; }
+        .feedback.wrong { background: #fee2e2; color: #991b1b; border: 1px solid #ef4444; }
+
+        .hint-btn {
+            background: none;
+            border: none;
+            color: var(--secondary);
+            text-decoration: underline;
+            cursor: pointer;
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+            display: block;
+        }
+
+        /* Essay reveals */
+        .essay-card {
+            background: #fdf2f8;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            border-left: 4px solid #db2777;
+        }
+
+        @media (max-width: 600px) {
+            .breadcrumbs { font-size: 0.75rem; }
+            section { padding: 1rem; }
+            .flashcard { height: 450px; }
+            .card-front h3 { font-size: 1.8rem; }
+            .card-back p { font-size: 1.1rem; }
+            .card-icon-front { font-size: 3.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1><i class="fas fa-industry"></i> The Future of Manufacturing</h1>
+        <p>Expert Study Resource & Interactive Learning Module</p>
+    </header>
+
+    <div class="nav-container">
+        <ul class="breadcrumbs">
+            <li><a href="#intro"><i class="fas fa-info-circle"></i> Intro</a></li>
+            <li><a href="#quiz1"><i class="fas fa-question-circle"></i> Concepts</a></li>
+            <li><a href="#glossary"><i class="fas fa-book"></i> Glossary</a></li>
+            <li><a href="#mcq"><i class="fas fa-tasks"></i> Skill Check</a></li>
+            <li><a href="#essays"><i class="fas fa-pen-nib"></i> Essays</a></li>
+        </ul>
+    </div>
+
+    <div class="intro-text" id="intro">
+        <p><strong>Aims & Objectives:</strong> This interactive guide explores the paradigm shift in modern manufacturing driven by Artificial Intelligence, Digital Twins, and advanced Robotics. By the end of this session, you will be able to identify key economic drivers of automation, understand the evolution from legacy systems to "Fractal Factories," and define critical terminology shaping the industrial workforce.</p>
+    </div>
+
+    <div class="container">
+        
+        <!-- Section 1: Short Answer Quiz -->
+        <section id="quiz1">
+            <h2><i class="fas fa-lightbulb"></i> Key Concept Exploration</h2>
+            <p style="margin-bottom: 1.5rem; color: #64748b;">Review foundational concepts. Click on a question to reveal the expert model answer.</p>
+            <div id="short-answers"></div>
+        </section>
+
+        <!-- Section 2: Glossary Carousel -->
+        <section id="glossary">
+            <h2><i class="fas fa-spell-check"></i> Glossary Flashcards</h2>
+            <div class="carousel-container">
+                <div class="flashcard" id="flashcard" onclick="this.classList.toggle('flipped')">
+                    <div class="card-face card-front">
+                        <div id="card-icon-front" class="card-icon-front"></div>
+                        <h3 id="card-term">Term</h3>
+                        <p style="margin-top: 1.5rem; font-size: 0.9rem; color: #94a3b8; font-weight: 600;">CLICK TO FLIP <i class="fas fa-sync-alt"></i></p>
+                    </div>
+                    <div class="card-face card-back">
+                        <div id="card-icon-back" class="card-icon-back"></div>
+                        <p id="card-def">Definition...</p>
+                    </div>
+                </div>
+                <div class="carousel-controls">
+                    <button class="btn-nav" onclick="prevCard()"><i class="fas fa-chevron-left"></i></button>
+                    <div class="carousel-dots" id="carousel-dots"></div>
+                    <button class="btn-nav" onclick="nextCard()"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: MCQ Quiz Carousel -->
+        <section id="mcq">
+            <h2><i class="fas fa-check-double"></i> Skill Check: Industrial AI</h2>
+            <p style="text-align: center; color: #64748b; margin-bottom: 1rem;">Answer 10 questions to test your proficiency. 2 questions per page.</p>
+            
+            <div id="mcq-carousel-container">
+                <!-- Slides generated by JS -->
+            </div>
+
+            <div class="carousel-controls">
+                <button class="btn-nav" onclick="prevMCQ()"><i class="fas fa-chevron-left"></i></button>
+                <div class="carousel-dots" id="mcq-dots"></div>
+                <button class="btn-nav" onclick="nextMCQ()"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </section>
+
+        <!-- Section 4: Essay Questions -->
+        <section id="essays">
+            <h2><i class="fas fa-brain"></i> Analytical Challenges</h2>
+            <p style="margin-bottom: 1rem;">Reflect on these topics to deepen your strategic understanding.</p>
+            <div id="essay-prompts"></div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>Designed by <a href="https://www.linkedin.com/notifications/?filter=all" target="_blank">Anmoal Thethi</a></p>
+        <p style="font-size: 0.8rem; margin-top: 0.5rem;">&copy; 2024 Interactive Learning Resources</p>
+    </footer>
+
+    <script>
+        // --- DATA ---
+        const shortQuizData = [
+            { q: "Who was Roger Smith, and what was his vision?", a: "Roger Smith was the chairman of GM in the 1980s. He envisioned 'lights-out' operations—fully automated factories requiring minimal human intervention to compete with Japanese rivals. It failed due to cost and tech limits." },
+            { q: "What three factors are driving automation demand?", a: "1. Western policy/reshoring subsidies. 2. Aging populations. 3. Shortage of skilled workers. High inflation has also been a catalyst." },
+            { q: "What is the projected trend for robot installations?", a: "The IFR projects growth from 499,000 annual installations currently to 630,000 by 2028." },
+            { q: "What are 'digital twins' and their benefits?", a: "Computerized simulations of processes and products. Benefit: Faster, cheaper development and refining of systems using 3D sensor-based blueprints." },
+            { q: "How is generative AI used in robotics?", a: "It helps robots understand physical tasks/environments, allowing them to plan actions, react to changes, and learn new skills beyond pre-programmed paths." },
+            { q: "What recent strategic moves did Rockwell and SoftBank make?", a: "Rockwell acquired Fiix (industrial software); SoftBank acquired AutoStore (logistics automation), emphasizing the software-logistics ecosystem." },
+            { q: "What is Nvidia's role in future factories?", a: "Providing AI 'brains' via a software platform that integrates camera/sensor data. They partner with Siemens for digital modeling." },
+            { q: "Traditional vs. Fractal Factories?", a: "Traditional: Massive, centralized, economies of scale. Fractal: Dispersed, agile network of smaller plants closer to urban centers for responsiveness." },
+            { q: "Why is the Siemens Erlangen factory notable?", a: "It is a futuristic site using autonomous trolleys and seamless station transitions with minimal human intervention." },
+            { q: "What is a 'cobot'?", a: "Collaborative robots designed to work safely alongside humans. Universal Robots (Teradyne) is a specialist leader in this field." }
+        ];
+
+        const glossary = [
+            { t: "AI (Artificial Intelligence)", d: "Technology enabling machines to perform human tasks like learning and decision-making.", i: "fa-microchip", c: "#3b82f6" },
+            { t: "Cobots", d: "Collaborative Robots designed to work safely alongside humans in shared spaces.", i: "fa-people-carry-box", c: "#10b981" },
+            { t: "Digital Twins", d: "Virtual 3D simulations of factory operations used for testing and refining processes.", i: "fa-clone", c: "#8b5cf6" },
+            { t: "Fractal Factories", d: "A decentralized model consisting of a network of smaller, flexible plants closer to customer centers.", i: "fa-diagram-project", c: "#f59e0b" },
+            { t: "Generative AI", d: "AI capable of generating new plans. Helps machines adapt to complex physical tasks.", i: "fa-wand-magic-sparkles", c: "#ec4899" },
+            { t: "Lights-out Operation", d: "A factory fully automated to run without human presence.", i: "fa-moon", c: "#6366f1" },
+            { t: "Sim-to-Real Gap", d: "The difficulty of accurately translating virtual simulations into real-world actions.", i: "fa-arrows-spin", c: "#f43f5e" }
+        ];
+
+        const mcqData = [
+            {
+                q: "What is the primary advantage of 'soft power' in industrial robotics?",
+                options: ["Flexible rubber limbs", "Repurposing via software tweaks", "Reducing electricity use", "Limiting robot speed"],
+                correct: 1, hint: "Think about Foxconn transitioning from iPhones to microchips.",
+                feedback: "B is correct. Soft power refers to software flexibility allowing roles to change without hardware overhaul."
+            },
+            {
+                q: "Professionals managing 'digital twins' are primarily responsible for:",
+                options: ["Backup physical factories", "Overseeing twin robots", "Interpreting 3D digital reproductions", "Hiring twin employees"],
+                correct: 2, hint: "These have replaced traditional paper-based blueprints.",
+                feedback: "C is correct. Digital twins are virtual models for testing processes."
+            },
+            {
+                q: "Why is 'Physical AI' considered the 'brain' of the future factory?",
+                options: ["Perception and reaction", "Complex math calculations", "Humanoid personality", "Connecting to a central server"],
+                correct: 0, hint: "It bridges the gap between machinery 'muscles' and 'intelligence'.",
+                feedback: "A is correct. It allows machines to react to situations rather than just following rigid code."
+            },
+            {
+                q: "What does the 'sim-to-real gap' represent for AI professionals?",
+                options: ["Computer loading time", "Difficulty translating simulations to real-world physics", "Difference in construction costs", "Geographic distance between devs and factory"],
+                correct: 1, hint: "This gap involves unpredictable variables like light reflection.",
+                feedback: "B is correct. Modeling 'many variables involved' in physical tasks is a key challenge."
+            },
+            {
+                q: "In an 'autonomous' factory model, how does the system handle supply chain disruptions?",
+                options: ["Automatic shutdown", "Manual reprogramming", "Anticipates needs and adjusts in real-time", "Sends alerts but continues original plan"],
+                correct: 2, hint: "This goes beyond simple automation; the factory 'reacts'.",
+                feedback: "C is correct. Autonomous factories use AI to adjust to changes or disruptions in real time."
+            },
+            {
+                q: "Why did Roger Smith’s 1985 'lights-out' factory fail?",
+                options: ["Robots were too expensive", "Robots were 'witless' and could not distinguish car models", "Lack of electricity", "Worker strikes"],
+                correct: 1, hint: "The failure was due to lack of perception, not mechanical power.",
+                feedback: "B is correct. The robots couldn't tell car models apart or paint properly."
+            },
+            {
+                q: "What demographic trend is currently driving demand for AI?",
+                options: ["Youth population increase", "Move toward manual labor", "Aging populations and skilled labor shortage", "Decline in college interest"],
+                correct: 2, hint: "Manufacturers struggle to find enough skilled operators.",
+                feedback: "C is correct. Aging populations are forcing technological solutions to fill empty roles."
+            },
+            {
+                q: "What role do sensors and cameras play in robotics training?",
+                options: ["Monitoring from home", "Providing data sets to understand the physical world", "Disciplining workers", "Security only"],
+                correct: 1, hint: "AI models require massive data to learn.",
+                feedback: "B is correct. Supersized AI models trained on sensor data help robots react like humans."
+            },
+            {
+                q: "How has AI affected production at the Siemens factory in Amberg?",
+                options: ["Reduced workforce by 90%", "Increased output 20x with same workforce size", "Removed all humans", "Forced relocation"],
+                correct: 1, hint: "This is automation augmenting human productivity.",
+                feedback: "B is correct. Production is 20 times higher than 1989 with the same number of workers."
+            },
+            {
+                q: "Why are 'micro-factories' becoming a key consideration?",
+                options: ["Cheaper without AI", "Nimbler and closer to urban centers", "Exempt from tariffs", "Operated by children"],
+                correct: 1, hint: "Smaller footprints reduce logistical risks.",
+                feedback: "B is correct. A shift toward smaller, dispersed footprints improves agility."
+            }
+        ];
+
+        const essayQuestions = [
+            "Analyze the evolution of the 'factory of the future' from Roger Smith's vision to current AI reality.",
+            "Discuss the interplay between hardware and software (Digital Twins, Nvidia).",
+            "Evaluate economic, political, and demographic forces accelerating robotics adoption.",
+            "Explore the concept of 'Fractal Factories'—advantages vs disadvantages.",
+            "Examine roles of Siemens, Nvidia, Rockwell, and SoftBank in leading this transformation."
+        ];
+
+        // --- RENDER LOGIC ---
+
+        // Short Answer
+        const saContainer = document.getElementById('short-answers');
+        shortQuizData.forEach((item, index) => {
+            const div = document.createElement('div');
+            div.className = 'accordion-item';
+            div.innerHTML = `
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>${index + 1}. ${item.q}</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="accordion-content">${item.a}</div>
+            `;
+            saContainer.appendChild(div);
+        });
+
+        function toggleAccordion(header) {
+            const content = header.nextElementSibling;
+            const icon = header.querySelector('i');
+            const isOpen = content.style.display === 'block';
+            document.querySelectorAll('.accordion-content').forEach(c => c.style.display = 'none');
+            document.querySelectorAll('.accordion-header i').forEach(i => i.className = 'fas fa-chevron-down');
+            if(!isOpen) { content.style.display = 'block'; icon.className = 'fas fa-chevron-up'; }
+        }
+
+        // Glossary Carousel
+        let currentCard = 0;
+        const glossaryDots = document.getElementById('carousel-dots');
+        function updateCard() {
+            const card = document.getElementById('flashcard');
+            card.classList.remove('flipped');
+            setTimeout(() => {
+                const item = glossary[currentCard];
+                document.getElementById('card-term').innerText = item.t;
+                document.getElementById('card-def').innerText = item.d;
+                document.getElementById('card-icon-front').innerHTML = `<i class="fas ${item.i}" style="color: ${item.c}"></i>`;
+                document.getElementById('card-icon-back').innerHTML = `<i class="fas ${item.i}"></i>`;
+                document.querySelectorAll('#glossary .dot').forEach((d, i) => d.className = i === currentCard ? 'dot active' : 'dot');
+            }, 100);
+        }
+        function nextCard() { currentCard = (currentCard + 1) % glossary.length; updateCard(); }
+        function prevCard() { currentCard = (currentCard - 1 + glossary.length) % glossary.length; updateCard(); }
+
+        // MCQ Carousel
+        let currentMCQSlide = 0;
+        const mcqCarousel = document.getElementById('mcq-carousel-container');
+        const mcqDots = document.getElementById('mcq-dots');
+
+        function renderMCQs() {
+            mcqCarousel.innerHTML = '';
+            mcqDots.innerHTML = '';
+            const questionsPerSlide = 2;
+            const totalSlides = Math.ceil(mcqData.length / questionsPerSlide);
+
+            for (let i = 0; i < totalSlides; i++) {
+                // Slide Container
+                const slide = document.createElement('div');
+                slide.className = `mcq-slide ${i === currentMCQSlide ? 'active' : ''}`;
+                
+                // Group 2 questions
+                const slice = mcqData.slice(i * questionsPerSlide, (i * questionsPerSlide) + questionsPerSlide);
+                slice.forEach((item, innerIndex) => {
+                    const qIndex = (i * questionsPerSlide) + innerIndex;
+                    const qDiv = document.createElement('div');
+                    qDiv.className = 'quiz-item';
+                    qDiv.innerHTML = `
+                        <h4>Q${qIndex + 1}: ${item.q}</h4>
+                        <div class="options">
+                            ${item.options.map((opt, oIdx) => `
+                                <button class="option-btn" onclick="checkMCQ(this, ${qIndex}, ${oIdx})">
+                                    ${String.fromCharCode(65 + oIdx)}) ${opt}
+                                </button>
+                            `).join('')}
+                        </div>
+                        <button class="hint-btn" onclick="toggleHint(${qIndex})"><i class="fas fa-lightbulb"></i> View Hint</button>
+                        <div id="hint-${qIndex}" style="display:none; margin-top:8px; font-size:0.85rem; color:#64748b;">Hint: ${item.hint}</div>
+                        <div id="feedback-${qIndex}" class="feedback"></div>
+                    `;
+                    slide.appendChild(qDiv);
+                });
+                mcqCarousel.appendChild(slide);
+
+                // Dot Navigation
+                const dot = document.createElement('div');
+                dot.className = `dot ${i === currentMCQSlide ? 'active' : ''}`;
+                dot.onclick = () => { currentMCQSlide = i; updateMCQSlide(); };
+                mcqDots.appendChild(dot);
+            }
+        }
+
+        function updateMCQSlide() {
+            document.querySelectorAll('.mcq-slide').forEach((s, i) => s.className = i === currentMCQSlide ? 'mcq-slide active' : 'mcq-slide');
+            document.querySelectorAll('#mcq-dots .dot').forEach((d, i) => d.className = i === currentMCQSlide ? 'dot active' : 'dot');
+        }
+
+        function nextMCQ() { 
+            const totalSlides = Math.ceil(mcqData.length / 2);
+            currentMCQSlide = (currentMCQSlide + 1) % totalSlides; 
+            updateMCQSlide(); 
+        }
+
+        function prevMCQ() { 
+            const totalSlides = Math.ceil(mcqData.length / 2);
+            currentMCQSlide = (currentMCQSlide - 1 + totalSlides) % totalSlides; 
+            updateMCQSlide(); 
+        }
+
+        function checkMCQ(btn, qIdx, oIdx) {
+            const feedback = document.getElementById(`feedback-${qIdx}`);
+            const data = mcqData[qIdx];
+            feedback.style.display = 'block';
+            if(oIdx === data.correct) {
+                feedback.className = 'feedback correct';
+                feedback.innerHTML = `<i class="fas fa-check-circle"></i> Correct! ${data.feedback}`;
+            } else {
+                feedback.className = 'feedback wrong';
+                feedback.innerHTML = `<i class="fas fa-times-circle"></i> Incorrect. Try another option.`;
+            }
+        }
+
+        function toggleHint(qIdx) {
+            const h = document.getElementById(`hint-${qIdx}`);
+            h.style.display = h.style.display === 'none' ? 'block' : 'none';
+        }
+
+        // Essays
+        const essayContainer = document.getElementById('essay-prompts');
+        essayQuestions.forEach((q, i) => {
+            const div = document.createElement('div');
+            div.className = 'essay-card';
+            div.innerHTML = `<strong>Essay Prompt ${i+1}:</strong><br>${q}`;
+            essayContainer.appendChild(div);
+        });
+
+        // Initialize
+        window.onload = () => {
+            // Setup Glossary Dots
+            glossary.forEach((_, i) => {
+                const dot = document.createElement('div');
+                dot.className = `dot ${i === 0 ? 'active' : ''}`;
+                dot.onclick = () => { currentCard = i; updateCard(); };
+                glossaryDots.appendChild(dot);
+            });
+            updateCard();
+            renderMCQs();
+        };
+
+        // Smooth Scroll
+        document.querySelectorAll('.breadcrumbs a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
